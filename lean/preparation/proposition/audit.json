@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero extracts the first fractional digit and yields two for the golden ratio.",
+      "clause": "golden-ratio-digit",
+      "conclusion": "The subtraction extracts the digit from the first shifted floor by removing four times the floor at the preceding power.",
+      "definitions": "The real constant is one plus the positive square root of five, divided by two, and the digit uses integer floors.",
+      "dependencies": "The target uses the real square root and integer floor from Mathlib.",
+      "hypotheses": "The radix is fixed to four and the numeral position is counted from zero immediately to the right of the radix point.",
+      "nonvacuity": "Every power and floor in the definition is defined on its stated type.",
+      "quantifiers": "The digit formula is defined for every natural index, including zero.",
+      "scope_and_credit": "Sections Two and Three, pages three and four, give the indexing and digit formula used by the three original authors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word has value zero, the word one has value one, and prepending a zero leaves the value unchanged.",
+      "clause": "zeckendorf-value",
+      "conclusion": "For the symbol at position j from the left the index is the word length plus two minus j, exactly as in the manuscript.",
+      "definitions": "Right folding assigns the lowest place Fibonacci index two and increments the index at each position to its left.",
+      "dependencies": "The recursion uses List foldr, natural addition, and the usual Mathlib Fibonacci sequence.",
+      "hypotheses": "Binary symbols contribute the corresponding Fibonacci weight for one and zero for zero.",
+      "nonvacuity": "The one-letter word one and the word one zero one represent the first two required input values.",
+      "quantifiers": "The word value is defined on every finite binary word and is used for legal words in the correctness condition.",
+      "scope_and_credit": "Section Two, subsection One, page three, supplies the Zeckendorf place values and bit order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero-state type cannot supply a start state. Unreachable ordinary states count toward the chosen cardinality.",
+      "clause": "finite-output-machine",
+      "conclusion": "The binder describes all finite deterministic output automata subject to the subsequent run and correctness hypotheses.",
+      "definitions": "The states are indexed by the finite type of the chosen cardinality and each state carries one of four outputs.",
+      "dependencies": "Finite types, Boolean symbols and the optional transition codomain are the only data needed at this stage.",
+      "hypotheses": "A start state must be present and the transition assigns at most one next state to each state and bit.",
+      "nonvacuity": "Finite state sets can be relabelled by a finite type of their cardinality without changing evaluated outputs.",
+      "quantifiers": "The target ranges over every finite state count and every choice of start, transitions and output map.",
+      "scope_and_credit": "Section Two defines output automata and Section Five describes a separate implicit rejecting state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word returns the start state, while any word containing adjacent ones must have an undefined run.",
+      "clause": "defined-run-and-rejection",
+      "conclusion": "The run succeeds on each legal word and rejects each illegal word using an implicit sink outside the state type.",
+      "definitions": "A left fold starts at the distinguished state, applies the next bit, and propagates an undefined transition.",
+      "dependencies": "The fold and option bind implement the defined run test, and Boolean list concatenation gives the forbidden substring test.",
+      "hypotheses": "The predicate named valid excludes exactly the occurrence of two adjacent one bits anywhere in the word.",
+      "nonvacuity": "The word zero is legal and has a defined run by the start loop. The word one is also legal.",
+      "quantifiers": "The equivalence between successful run and legality is quantified over every finite binary word.",
+      "scope_and_credit": "Section Two, subsection One, and Section Five, pages fourteen and fifteen, give the binary validity and virtual dead state.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single zero, any finite repetition of zero and the empty word all finish at the same start state.",
+      "clause": "start-state-conditions",
+      "conclusion": "Prepending any number of zeros leaves the resulting run unchanged and all-zero words have output zero.",
+      "definitions": "The bit called false is zero and the selected output value zero is a member of the four-element output type.",
+      "dependencies": "These are explicit transition and output equalities in the target and do not rely on a solver.",
+      "hypotheses": "Reading zero at the start leaves the machine at the start and the start state carries output zero.",
+      "nonvacuity": "The floor-difference function used in the Walnut construction also has value zero at numerical input zero.",
+      "quantifiers": "Both start-state conditions apply to every automaton in the quantified comparison class.",
+      "scope_and_credit": "The conventions paragraph on page fifteen explicitly uses a zero self-loop and a zero-output dictionary entry.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index zero concerns numerical input one, including its leading-zero encodings. Numerical input zero is handled by the start condition.",
+      "clause": "sparse-correctness",
+      "conclusion": "Every required word reaches a state with the specified digit. Other positive values have only the run-domain requirements.",
+      "definitions": "The witness is the state reached after the whole input, whose output is compared as an integer with the digit formula.",
+      "dependencies": "The clause uses the same word value, optional run, and digit as the definition clauses and the natural-number power operation.",
+      "hypotheses": "Legality and equality of word value to the required power are antecedents of the output obligation.",
+      "nonvacuity": "Zeckendorf representation provides a legal word for each power. At zero index the legal one-letter input requires digit two.",
+      "quantifiers": "Correctness ranges over every natural index and every legal word of value equal to the corresponding power of four.",
+      "scope_and_credit": "The opening question of Section Five on page fourteen expressly allows a different answer on other inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Twenty-two states meet the stated inequality. The reported finite-dictionary experiment at thirteen does not settle the boundary at twenty-one.",
+      "clause": "twenty-two-state-lower-bound",
+      "conclusion": "The conclusion says there are at least twenty-two states. A fully correct admissible machine with at most twenty-one would refute it.",
+      "definitions": "The counted size is the cardinality of ordinary states and excludes the implicit rejection sink.",
+      "dependencies": "The Lean proposition only uses the stated arithmetic and finite-machine definitions. A proof would need to justify the universal bound.",
+      "hypotheses": "Both start conditions, the exact Zeckendorf run domain and correctness on all required inputs precede the conclusion.",
+      "nonvacuity": "Section Three supplies the digit construction and the final paragraph of Section Five reports the twenty-two-state Walnut instance.",
+      "quantifiers": "Every finite automaton meeting all of the stated hypotheses is quantified, with no bound on the input index.",
+      "scope_and_credit": "Barnoff, Bright, and Shallit explicitly isolate the base-four instance on page nineteen, alongside a separate square-root-of-two instance.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bc81b6c7489f500dc9dda27eb6218ff97fbe9da8814573625f34f764491b2d37",
+  "repository": "lean4human/L4H-20261211-120342-A057-GoldenRatioBaseFourAutomatonMinimality",
+  "reviewer_operation": "site-review-xJqlKNUG-CoW4wMYNGL3NVZ-_oqa3pMcGuyjvbeO9z0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Pages three and four fix the Zeckendorf representation, zero-based digit index, and digit computation. Pages thirteen through fifteen ask for smaller machines on powers of the radix and fix leading zeros, zero input, and the numeration language. Page nineteen explicitly reports the unresolved twenty-two-state base-four case. The target quantifies all admissible machines and all such inputs, and expresses the universal lower bound for the reported state count. The source’s uniqueness question and its other radix and irrational-number cases have separate scopes.",
+  "source_digest": "9ef34f6e7631ca69b6972264ee9b74574b7037dec5cdeb670050ba349bb27516",
+  "target_id": "proposition"
+}

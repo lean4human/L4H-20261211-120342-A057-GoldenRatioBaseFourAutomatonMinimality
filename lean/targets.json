@@ -24,6 +24,30 @@
           "value": "本题询问论文报告的二十二状态界是否最优。按论文的输入约定和零输入条件，仅在表示四的幂的 Zeckendorf 输入上要求数位输出正确。"
         }
       },
+      "review": {
+        "boundary_cases": "The exponent starts at zero, so input one requires digit two. Leading zeros preserve the run and numerical value. The empty and all-zero words end at the zero-output start. Adjacent ones trigger rejection.",
+        "correspondence": {
+          "conclusion": "Every admissible machine that gives the prescribed outputs on all the required inputs has at least twenty-two ordinary states.",
+          "correspondence": "The reading order comes from the left fold, the Fibonacci weights from the right fold, and the two digit floors are taken at successive powers of four. Each prose antecedent has the same role in Lean.",
+          "definitions": "Sections Two and Three give the zero-based fractional digit, Fibonacci place values, and output-machine semantics. The target specializes the radix to four and encodes rejection using partial transitions.",
+          "hypotheses": "Every admissible machine preserves the start state on zero, outputs zero there, succeeds exactly on legal Zeckendorf words, and outputs the prescribed digit for every encoding of each power of four.",
+          "reviewer": "site-review-xJqlKNUG-CoW4wMYNGL3NVZ-_oqa3pMcGuyjvbeO9z0",
+          "scope": "The source reports a twenty-two-state Walnut construction. The target asks for the universal lower bound for this explicit base-four case. General-base minimality, uniqueness, and the ternary square-root-of-two case are separate questions.",
+          "source_statement": "Section Five asks whether a smaller machine can be correct on powers of the base. Its final paragraph reports the twenty-two-state base-four instance as unresolved."
+        },
+        "dependencies": "The target imports Mathlib for arithmetic and finite data types. Its source support comes from the original preprint. No Trureturing declaration is required for the source correspondence.",
+        "domains": "Indices and word values are natural numbers. Words are finite binary sequences, ordinary states form a finite set, and the output alphabet consists of the four radix digits.",
+        "evidence": {
+          "audit_sha256": "d08a18001ffaecd678fc2e6f0f610b31fcc6670965657ec896439236b6ef78ca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bc81b6c7489f500dc9dda27eb6218ff97fbe9da8814573625f34f764491b2d37"
+        },
+        "nonvacuity": "Zeckendorf representation supplies an input for every power. Theorem One gives the underlying digit construction, which computes a floor difference on ordinary inputs and returns zero at zero. The source reports the base-four Walnut count.",
+        "preparer": "site-publication-7caad53707c21e4f992286ae006e17d821e6bd4e",
+        "reviewer": "site-review-xJqlKNUG-CoW4wMYNGL3NVZ-_oqa3pMcGuyjvbeO9z0",
+        "source_sha256": "9ef34f6e7631ca69b6972264ee9b74574b7037dec5cdeb670050ba349bb27516",
+        "target_digest": "69afff458a41d9014a2ea8bc3cfdee2a6c241518e4f9da73d652bfd2e0ca9945"
+      },
       "source": {
         "authors": [
           "Aaron Barnoff",
@@ -36,7 +60,7 @@
         "revision": "7caad53707c21e4f992286ae006e17d821e6bd4e",
         "sha256": "9ef34f6e7631ca69b6972264ee9b74574b7037dec5cdeb670050ba349bb27516"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "69afff458a41d9014a2ea8bc3cfdee2a6c241518e4f9da73d652bfd2e0ca9945"
     }
   }
