@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\varphi=(1+\\sqrt{5})/2$. For $i\\ge 0$, number the base-four digits to the right of the radix point starting at zero. The digit of index $i$ is\n$$D_4(i)=\\lfloor 4^{i+1}\\varphi\\rfloor-4\\lfloor 4^i\\varphi\\rfloor.$$",
+      "id": "golden-ratio-digit",
+      "lean_fragment": "let phi : ℝ := (1 + Real.sqrt 5) / 2\n  let digit (i : ℕ) : ℤ :=\n    Int.floor ((4 : ℝ) ^ (i + 1) * phi) - 4 * Int.floor ((4 : ℝ) ^ i * phi)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Read binary words most significant bit first. For $w=a_1\\cdots a_t$, its Fibonacci value is\n$$\\operatorname{val}(w)=\\sum_{j=1}^{t} a_jF_{t+2-j},\\qquad F_0=0,\\quad F_1=1,\\quad F_{k+2}=F_{k+1}+F_k.$$",
+      "id": "zeckendorf-value",
+      "lean_fragment": "let value (word : List Bool) : ℕ :=\n    (word.foldr\n      (fun bit (acc : ℕ × ℕ) =>\n        (acc.1 + 1, acc.2 + (if bit then Nat.fib acc.1 else 0)))\n      (2, 0)).2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The machine has a finite state set, a start state and one output in $\\{0,1,2,3\\}$ per state.",
+      "id": "finite-output-machine",
+      "lean_fragment": "∀ (n : ℕ) (start : Fin n) (step : Fin n → Bool → Option (Fin n))\n    (output : Fin n → Fin 4),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its run is defined exactly on binary words without the substring $11$. A forbidden transition goes to the implicit rejecting state, which is excluded from the state count.",
+      "id": "defined-run-and-rejection",
+      "lean_fragment": "let valid (word : List Bool) : Prop :=\n    ¬ ∃ u v : List Bool, word = u ++ [true, true] ++ v\n  let value (word : List Bool) : ℕ :=\n    (word.foldr\n      (fun bit (acc : ℕ × ℕ) =>\n        (acc.1 + 1, acc.2 + (if bit then Nat.fib acc.1 else 0)))\n      (2, 0)).2\n  ∀ (n : ℕ) (start : Fin n) (step : Fin n → Bool → Option (Fin n))\n    (output : Fin n → Fin 4),\n    let run (word : List Bool) : Option (Fin n) :=\n      word.foldl (fun state bit => state.bind (fun q => step q bit)) (some start)\n    step start false = some start →\n    output start = 0 →\n    (∀ word : List Bool, (∃ q : Fin n, run word = some q) ↔ valid word) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A zero at the start state is a self-loop, and the start state has output zero, as in the paper's comparison.",
+      "id": "start-state-conditions",
+      "lean_fragment": "step start false = some start →\n    output start = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $i\\ge 0$ and every legal word of value $4^i$, read the entire word and use the final state's output. The outputs on other positive values are unrestricted.",
+      "id": "sparse-correctness",
+      "lean_fragment": "∀ (i : ℕ) (word : List Bool), valid word → value word = 4 ^ i →\n      ∃ q : Fin n, run word = some q ∧ ((output q).val : ℤ) = digit i) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The authors report a Walnut automaton with 22 states for this digit task. Determine whether it is minimal under the conventions below. Equivalently, does every deterministic finite automaton with output satisfying these conventions and returning $D_4(i)$ on the Zeckendorf representations of $4^i$ for every $i\\ge 0$ have at least 22 states?",
+      "id": "twenty-two-state-lower-bound",
+      "lean_fragment": "∃ q : Fin n, run word = some q ∧ ((output q).val : ℤ) = digit i) →\n    22 ≤ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7caad53707c21e4f992286ae006e17d821e6bd4e",
+  "reading": {
+    "en": {
+      "contribution": "This entry formalizes the question whether every admissible automaton meeting the digit requirements has at least twenty-two ordinary states. It retains the paper’s leading-zero, zero-output, and legal-input conventions.",
+      "credit": "Aaron Barnoff, Curtis Bright, and Jeffrey Shallit gave the digit construction, asked the sparse-input minimization question, and specifically reported that minimality of the base-four machine remained undetermined.",
+      "motivation": "The Walnut automaton is minimal for its full input function. Restricting required digit outputs to the Zeckendorf representations of powers of four lets a competing machine choose different outputs on other legal positive inputs and may reduce the number of states.",
+      "statement": "Let $\\varphi=(1+\\sqrt{5})/2$. For $i\\ge 0$, number the base-four digits to the right of the radix point starting at zero. The digit of index $i$ is\n$$D_4(i)=\\lfloor 4^{i+1}\\varphi\\rfloor-4\\lfloor 4^i\\varphi\\rfloor.$$\nThe authors report a Walnut automaton with 22 states for this digit task. Determine whether it is minimal under the conventions below. Equivalently, does every deterministic finite automaton with output satisfying these conventions and returning $D_4(i)$ on the Zeckendorf representations of $4^i$ for every $i\\ge 0$ have at least 22 states?",
+      "title": "Minimality of the base-four golden-ratio automaton"
+    },
+    "zh": {
+      "contribution": "本条目将四进制实例写成一个状态数下界命题，询问每台满足条件的自动机是否至少有二十二个普通状态，并保留前导零、全零输出及输入合法性的约定。",
+      "credit": "Aaron Barnoff、Curtis Bright 和 Jeffrey Shallit 给出了数位计算构造，提出了稀疏输入的最小状态数问题，并明确报告四进制实例尚未确定最小性。",
+      "motivation": "Walnut 构造在全部合法输入上计算指定函数时具有最小性。若仅在表示四的幂的 Zeckendorf 输入上要求黄金比例的四进制数位正确，竞争自动机可以改变其他合法正输入的输出，因而可能需要更少的状态。",
+      "statement": "令 $\\varphi=(1+\\sqrt{5})/2$。将四进制小数点右侧的数位从零开始编号。对 $i\\ge 0$，第 $i$ 位为\n$$D_4(i)=\\lfloor 4^{i+1}\\varphi\\rfloor-4\\lfloor 4^i\\varphi\\rfloor.$$\n原作者报告了一个用于计算这些数位的 22 状态 Walnut 自动机。问它在下述约定下是否最小。等价地，任意满足这些约定且对每个 $i\\ge 0$ 都在输入 $4^i$ 的 Zeckendorf 表示时输出 $D_4(i)$ 的确定性有输出有限自动机，是否至少有 22 个状态？",
+      "title": "黄金比例四进制数位自动机的最小性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-120342-A057-GoldenRatioBaseFourAutomatonMinimality",
+  "review_scope": {
+    "boundary_cases": "The exponent starts at zero, so input one requires digit two. Leading zeros preserve the run and numerical value. The empty and all-zero words end at the zero-output start. Adjacent ones trigger rejection.",
+    "correspondence": {
+      "conclusion": "Every admissible machine that gives the prescribed outputs on all the required inputs has at least twenty-two ordinary states.",
+      "correspondence": "The reading order comes from the left fold, the Fibonacci weights from the right fold, and the two digit floors are taken at successive powers of four. Each prose antecedent has the same role in Lean.",
+      "definitions": "Sections Two and Three give the zero-based fractional digit, Fibonacci place values, and output-machine semantics. The target specializes the radix to four and encodes rejection using partial transitions.",
+      "hypotheses": "Every admissible machine preserves the start state on zero, outputs zero there, succeeds exactly on legal Zeckendorf words, and outputs the prescribed digit for every encoding of each power of four.",
+      "reviewer": "site-review-xJqlKNUG-CoW4wMYNGL3NVZ-_oqa3pMcGuyjvbeO9z0",
+      "scope": "The source reports a twenty-two-state Walnut construction. The target asks for the universal lower bound for this explicit base-four case. General-base minimality, uniqueness, and the ternary square-root-of-two case are separate questions.",
+      "source_statement": "Section Five asks whether a smaller machine can be correct on powers of the base. Its final paragraph reports the twenty-two-state base-four instance as unresolved."
+    },
+    "dependencies": "The target imports Mathlib for arithmetic and finite data types. Its source support comes from the original preprint. No Trureturing declaration is required for the source correspondence.",
+    "domains": "Indices and word values are natural numbers. Words are finite binary sequences, ordinary states form a finite set, and the output alphabet consists of the four radix digits.",
+    "nonvacuity": "Zeckendorf representation supplies an input for every power. Theorem One gives the underlying digit construction, which computes a floor difference on ordinary inputs and returns zero at zero. The source reports the base-four Walnut count.",
+    "preparer": "site-publication-7caad53707c21e4f992286ae006e17d821e6bd4e",
+    "reviewer": "site-review-xJqlKNUG-CoW4wMYNGL3NVZ-_oqa3pMcGuyjvbeO9z0",
+    "source_sha256": "9ef34f6e7631ca69b6972264ee9b74574b7037dec5cdeb670050ba349bb27516",
+    "target_digest": "69afff458a41d9014a2ea8bc3cfdee2a6c241518e4f9da73d652bfd2e0ca9945"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aaron Barnoff",
+      "Curtis Bright",
+      "Jeffrey Shallit"
+    ],
+    "locator": "Section Five, opening question and conventions, and the final paragraph of subsection Three. The digit and its indexing are defined in Sections Two and Three.",
+    "path": "README.md",
+    "prior_credit": "Barnoff, Bright, and Shallit constructed the Walnut automaton, posed the sparse-input minimization question, and reported the unresolved base-four instance.",
+    "revision": "7caad53707c21e4f992286ae006e17d821e6bd4e",
+    "sha256": "9ef34f6e7631ca69b6972264ee9b74574b7037dec5cdeb670050ba349bb27516"
+  },
+  "source_digest": "9ef34f6e7631ca69b6972264ee9b74574b7037dec5cdeb670050ba349bb27516",
+  "sources": {
+    "README.md": {
+      "sha256": "9ef34f6e7631ca69b6972264ee9b74574b7037dec5cdeb670050ba349bb27516"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let phi : ℝ := (1 + Real.sqrt 5) / 2\n  let digit (i : ℕ) : ℤ :=\n    Int.floor ((4 : ℝ) ^ (i + 1) * phi) - 4 * Int.floor ((4 : ℝ) ^ i * phi)\n  let valid (word : List Bool) : Prop :=\n    ¬ ∃ u v : List Bool, word = u ++ [true, true] ++ v\n  let value (word : List Bool) : ℕ :=\n    (word.foldr\n      (fun bit (acc : ℕ × ℕ) =>\n        (acc.1 + 1, acc.2 + (if bit then Nat.fib acc.1 else 0)))\n      (2, 0)).2\n  ∀ (n : ℕ) (start : Fin n) (step : Fin n → Bool → Option (Fin n))\n    (output : Fin n → Fin 4),\n    let run (word : List Bool) : Option (Fin n) :=\n      word.foldl (fun state bit => state.bind (fun q => step q bit)) (some start)\n    step start false = some start →\n    output start = 0 →\n    (∀ word : List Bool, (∃ q : Fin n, run word = some q) ↔ valid word) →\n    (∀ (i : ℕ) (word : List Bool), valid word → value word = 4 ^ i →\n      ∃ q : Fin n, run word = some q ∧ ((output q).val : ℤ) = digit i) →\n    22 ≤ n\n",
+    "state": "preparing",
+    "target_digest": "69afff458a41d9014a2ea8bc3cfdee2a6c241518e4f9da73d652bfd2e0ca9945"
+  },
+  "target_id": "proposition"
+}
