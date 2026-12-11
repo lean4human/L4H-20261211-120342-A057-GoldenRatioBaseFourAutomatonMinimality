@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-120342-A057-GoldenRatioBaseFourAutomatonMinimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\varphi=(1+\\sqrt{5})/2$. For $i\\ge 0$, number the base-four digits to the right of the radix point starting at zero. The digit of index $i$ is\n$$D_4(i)=\\lfloor 4^{i+1}\\varphi\\rfloor-4\\lfloor 4^i\\varphi\\rfloor.$$\nThe authors report a Walnut automaton with 22 states for this digit task. Determine whether it is minimal under the conventions below. Equivalently, does every deterministic finite automaton with output satisfying these conventions and returning $D_4(i)$ on the Zeckendorf representations of $4^i$ for every $i\\ge 0$ have at least 22 states?",
+          "title": "Minimality of the base-four golden-ratio automaton",
+          "value": "The question asks whether the reported twenty-two-state bound is sharp when digit correctness is required only on Zeckendorf inputs representing powers of four, under the paper's input conventions and its zero-input condition."
+        },
+        "zh": {
+          "statement": "令 $\\varphi=(1+\\sqrt{5})/2$。将四进制小数点右侧的数位从零开始编号。对 $i\\ge 0$，第 $i$ 位为\n$$D_4(i)=\\lfloor 4^{i+1}\\varphi\\rfloor-4\\lfloor 4^i\\varphi\\rfloor.$$\n原作者报告了一个用于计算这些数位的 22 状态 Walnut 自动机。问它在下述约定下是否最小。等价地，任意满足这些约定且对每个 $i\\ge 0$ 都在输入 $4^i$ 的 Zeckendorf 表示时输出 $D_4(i)$ 的确定性有输出有限自动机，是否至少有 22 个状态？",
+          "title": "黄金比例四进制数位自动机的最小性",
+          "value": "本题询问论文报告的二十二状态界是否最优。按论文的输入约定和零输入条件，仅在表示四的幂的 Zeckendorf 输入上要求数位输出正确。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aaron Barnoff",
+          "Curtis Bright",
+          "Jeffrey Shallit"
+        ],
+        "locator": "Section Five, opening question and conventions, and the final paragraph of subsection Three. The digit and its indexing are defined in Sections Two and Three.",
+        "path": "README.md",
+        "prior_credit": "Barnoff, Bright, and Shallit constructed the Walnut automaton, posed the sparse-input minimization question, and reported the unresolved base-four instance.",
+        "revision": "7caad53707c21e4f992286ae006e17d821e6bd4e",
+        "sha256": "9ef34f6e7631ca69b6972264ee9b74574b7037dec5cdeb670050ba349bb27516"
+      },
+      "state": "preparing",
+      "target_digest": "69afff458a41d9014a2ea8bc3cfdee2a6c241518e4f9da73d652bfd2e0ca9945"
+    }
+  }
 }
